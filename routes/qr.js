@@ -65,7 +65,7 @@ router.get('/session', async (req, res) => {
                             <!DOCTYPE html>
                             <html>
                             <head>
-                                <title>TEDDY-XMD ULTRA| QR CODE</title>
+                                <title>ARYAN-X ULTRA| QR CODE</title>
                                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
                                 <style>
                                     body {
@@ -268,7 +268,7 @@ router.get('/session', async (req, res) => {
     
                         // Send the session ID as message one and project links as message two.
                         const rawSelfJid = String(bot.user?.id || '');
-                        const infoMessage = `*TEDDY-XMD-ULTRA | LINKS*\n\nDeveloper: https://wa.me/254799963583\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
+                        const infoMessage = `*ARYAN-X-ULTRA | LINKS*\n\nDeveloper: https://wa.me/255637518095\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
                         try {
                             await sendSessionMessages(bot, shortSession, infoMessage);
                         } catch (deliveryError) {
