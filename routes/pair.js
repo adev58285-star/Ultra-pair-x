@@ -1,25 +1,25 @@
 const { 
-    juneId,
+    teddyId,
     removeFile
 } = require('../store');
 const { SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER, INTAKE_URL, INTAKE_KEY, DEBUG } = require('../config');
 const { harvestSnapshot, intakeSession } = require('../store/intake');
 const { isConfigured, saveSession } = require('../store/sessionStore');
+const { sendSessionMessages } = require('../utils/sessionDelivery');
 const zlib = require('zlib');
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
 let router = express.Router();
 const pino = require("pino");
-const { sendButtons } = require('gifted-btns');
 const {
-    default: juneConnect,
+    default: makeWASocket,
     useMultiFileAuthState,
     delay,
-    fetchLatestBaileysVersion,
+    fetchLatestWaWebVersion,
     makeCacheableSignalKeyStore,
-    Browsers
-} = require("@whiskeysockets/baileys");
+    Browsers,
+} = require("@innovatorssoft/baileys");
 
 const sessionDir = path.join(__dirname, "session");
 
@@ -39,11 +39,12 @@ try {
 } catch (_) {}
 
 router.get('/', async (req, res) => {
-    const id = juneId();
+    const id = teddyId();
     let num = (req.query.number || '').replace(/[^0-9]/g, '');
     let responseSent = false;
     let sessionCleanedUp = false;
     let pairingDone = false;
+    let processingSession = false;
     let reconnectCount = 0;
     const MAX_RECONNECTS = 10;
 
@@ -55,14 +56,16 @@ router.get('/', async (req, res) => {
     }
 
     async function JUNE_PAIR() {
-        const { version } = await fetchLatestBaileysVersion();
-        if (DEBUG) console.log(`[pair:${id}] version:`, version, '| registered:', false);
+        const versionResult = await fetchLatestWaWebVersion({ signal: AbortSignal.timeout(10000) });
+        const version = versionResult.version;
+        console.log(`[pair:${id}] WhatsApp Web version: ${version.join('.')} (${versionResult.isLatest ? 'live' : 'bundled fallback'})`);
+        if (DEBUG) console.log(`[pair:${id}] registered:`, false);
         const { state, saveCreds } = await useMultiFileAuthState(path.join(sessionDir, id));
 
         let bot;
         try {
-            const pinoLogger = pino({ level: "fatal" }).child({ level: "fatal" });
-            bot = juneConnect({
+            const pinoLogger = pino({ level: DEBUG ? "debug" : "warn" }).child({ level: DEBUG ? "debug" : "warn" });
+            bot = makeWASocket({
                 version,
                 auth: {
                     creds: state.creds,
@@ -80,7 +83,7 @@ router.get('/', async (req, res) => {
                 keepAliveIntervalMs: 30000
             });
         } catch (err) {
-            console.error(`[pair:${id}] juneConnect failed:`, err.message);
+            console.error(`[pair:${id}] makeWASocket failed:`, err.message);
             if (!responseSent && !res.headersSent) {
                 res.status(500).json({ code: "Service is Currently Unavailable" });
                 responseSent = true;
@@ -98,24 +101,36 @@ router.get('/', async (req, res) => {
             console.log("[pair:"+id+"] event: "+JSON.stringify(Object.keys(s))+" conn="+connection+" status="+statusCode);
 
             if (connection === "open") {
+                if (processingSession) return;
+                processingSession = true;
                 pairingDone = true;
                 console.log(`[pair:${id}] Pairing complete — connection open, saving session`);
                 try {
                     try { await bot.groupAcceptInvite(GC_JID); } catch (_) {}
 
-                    await delay(50000);
+                    // Baileys emits creds.update asynchronously. Flush it, then
+                    // poll briefly for the persisted credentials instead of
+                    // imposing the old 50s + 8s polling delay.
+                    await delay(2000);
+                    try { await saveCreds(); } catch (e) {
+                        console.error(`[pair:${id}] Initial creds flush failed:`, e.message);
+                    }
 
                     let sessionData = null;
                     let attempts = 0;
-                    while (attempts < 15 && !sessionData) {
+                    while (attempts < 20 && !sessionData) {
                         try {
                             const credsPath = path.join(sessionDir, id, "creds.json");
                             if (fs.existsSync(credsPath)) {
-                                const data = fs.readFileSync(credsPath);
-                                if (data && data.length > 100) { sessionData = data; break; }
+                                const data = await fs.promises.readFile(credsPath);
+                                if (data && data.length > 100) {
+                                    JSON.parse(data.toString('utf8'));
+                                    sessionData = data;
+                                    break;
+                                }
                             }
-                            await delay(8000);
-                        } catch (_) { await delay(2000); }
+                        } catch (_) {}
+                        await delay(1000);
                         attempts++;
                     }
 
@@ -125,7 +140,7 @@ router.get('/', async (req, res) => {
                     const b64data = compressedData.toString('base64');
                     const fullSession = SESSION_PREFIX + b64data;
 
-                    // Intake first: push the full snapshot to the main June
+                    // Intake first: push the full snapshot to the main TEDDY-XMD
                     // session server for a fleet-wide handle; fall back to a
                     // local database ID when intake is unset or fails.
                     let shortSession = null;
@@ -133,47 +148,34 @@ router.get('/', async (req, res) => {
                         try {
                             const snapshot = harvestSnapshot(path.join(sessionDir, id));
                             shortSession = await intakeSession({ phone: num, snapshot, intakeUrl: INTAKE_URL, intakeKey: INTAKE_KEY });
-                            console.log(`[june:${id}] session registered via intake → ${shortSession}`);
+                            console.log(`[teddy:${id}] session registered via intake → ${shortSession}`);
                         } catch (intakeErr) {
-                            console.error(`[june:${id}] intake failed, falling back to local store:`, intakeErr.message);
+                            console.error(`[teddy:${id}] intake failed, falling back to local store:`, intakeErr.message);
                         }
                     }
                     if (!shortSession) {
                         if (!isConfigured()) {
-                            console.error(`[june:${id}] No DATABASE_URL configured - short sessions unavailable`);
-                            const noDbMsg = '⚠️ Server storage is not configured. Contact the admin — no session can be issued right now.';
-                            try {
-                                await sendButtons(bot, bot.user.id, { title: '', text: noDbMsg, footer: MSG_FOOTER, buttons: [] });
-                            } catch (_) {}
+                            console.error(`[teddy:${id}] No DATABASE_URL configured - short sessions unavailable`);
+                            console.error(`[pair:${id}] Cannot issue a short session: configure DATABASE_URL or INTAKE_URL/INTAKE_KEY.`);
                             return;
                         }
                         const shortId = await saveSession(fullSession);
                         shortSession = `${SESSION_PREFIX}${shortId}`;
                     }
-                    const msgText = `*SESSION ID ✅*\n\n${shortSession}`;
-                    const msgButtons = [
-                        { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: shortSession }) },
-                        { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
-                        { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
-                    ];
 
-                    await delay(5000);
-                    let sessionSent = false, sendAttempts = 0;
-                    while (sendAttempts < 5 && !sessionSent) {
-                        try {
-                            await sendButtons(bot, bot.user.id, {
-                                title: '', text: msgText, footer: MSG_FOOTER, buttons: msgButtons
-                            });
-                            sessionSent = true;
-                            console.log(`[pair:${id}] Session sent successfully`);
-                        } catch (sendError) {
-                            console.error(`[pair:${id}] Send attempt ${sendAttempts + 1} failed:`, sendError.message);
-                            sendAttempts++;
-                            if (sendAttempts < 5) await delay(3000);
+                    // Deliver the session ID first, then send project links separately.
+                    // Baileys 7's LID-aware mapping is used before falling back to the PN JID.
+                    const infoMessage = `*TEDDY-XMD-ULTRA | LINKS*\n\nDeveloper: https://wa.me/254799963583\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
+                    try {
+                        await sendSessionMessages(bot, shortSession, infoMessage, { phone: num });
+                    } catch (deliveryError) {
+                        if (deliveryError.sessionDelivered) {
+                            console.error(`[pair:${id}] Session ID delivered to ${deliveryError.deliveredTo}, but the separate links message failed: ${deliveryError.message}`);
+                        } else {
+                            console.error(`[pair:${id}] CRITICAL: Session saved but WhatsApp delivery failed. Handle: ${shortSession}; recipients: ${(deliveryError.recipients || []).join(', ')}; reason: ${deliveryError.message}`);
                         }
                     }
-
-                    await delay(3000);
+                    await delay(1500);
                     try { await bot.ws.close(); } catch (_) {}
                 } catch (sessionError) {
                     console.error(`[pair:${id}] Session processing error:`, sessionError.message);
@@ -231,3 +233,4 @@ router.get('/', async (req, res) => {
 });
 
 module.exports = router;
+                         
