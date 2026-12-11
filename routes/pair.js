@@ -140,7 +140,7 @@ router.get('/', async (req, res) => {
                     const b64data = compressedData.toString('base64');
                     const fullSession = SESSION_PREFIX + b64data;
 
-                    // Intake first: push the full snapshot to the main TEDDY-XMD
+                    // Intake first: push the full snapshot to the main ARYAN-X
                     // session server for a fleet-wide handle; fall back to a
                     // local database ID when intake is unset or fails.
                     let shortSession = null;
@@ -165,7 +165,7 @@ router.get('/', async (req, res) => {
 
                     // Deliver the session ID first, then send project links separately.
                     // Baileys 7's LID-aware mapping is used before falling back to the PN JID.
-                    const infoMessage = `*TEDDY-XMD-ULTRA | LINKS*\n\nDeveloper: https://wa.me/254799963583\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
+                    const infoMessage = `*ARYAN-X-ULTRA | LINKS*\n\nDeveloper: https://wa.me/254799963583\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
                     try {
                         await sendSessionMessages(bot, shortSession, infoMessage, { phone: num });
                     } catch (deliveryError) {
