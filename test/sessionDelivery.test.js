@@ -47,7 +47,7 @@ test('falls back to phone JID if LID delivery fails', async () => {
       return {};
     }
   };
-  const result = await sendSessionMessages(sock, 'ARYAN-X~abcdefgh', 'links');
+  const result = await sendSessionMessages(sock, 'Aryan-x:~abcdefgh', 'links');
   assert.equal(result.deliveredTo, '254700000000@s.whatsapp.net');
   assert.deepEqual(sent, [
     '123456789@lid',
