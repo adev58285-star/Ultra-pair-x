@@ -8,9 +8,9 @@
 
   <meta
     name="description"
-    content="ARYAN-X-ULTRA WhatsApp session generator. Connect your WhatsApp account using pairing code or QR code."
+    content="TEDDY-XMD-ULTRA WhatsApp session generator. Connect your WhatsApp account using pairing code or QR code."
   >
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#07150f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -536,10 +536,100 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+
+    /* TEDDY-XMD-ULTRA Christmas edition */
+    :root {
+      --christmas-red: #d62839;
+      --christmas-green: #16834a;
+      --christmas-gold: #f5d77a;
+    }
+    body {
+      background-color: #07150f !important;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(214,40,57,.20), transparent 27%),
+        radial-gradient(circle at 88% 20%, rgba(22,131,74,.22), transparent 30%),
+        linear-gradient(145deg, rgba(3,15,10,.94), rgba(7,20,15,.88), rgba(30,5,10,.93)),
+        url('https://url.bmbxmd.workers.dev/1JNK9.jpg') !important;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .34;
+      background-image:
+        radial-gradient(2px 2px at 18px 32px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 78px 118px, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 145px 68px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 210px 160px, #fff 98%, transparent);
+      background-size: 260px 220px;
+      animation: christmas-snow 18s linear infinite;
+    }
+    @keyframes christmas-snow {
+      from { background-position: 0 -220px; }
+      to { background-position: 0 220px; }
+    }
+    .christmas-greeting {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 11px 16px;
+      text-align: center;
+      color: #fff8e8;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      background: linear-gradient(90deg, #8f1425, #146b3c, #8f1425);
+      border-bottom: 1px solid rgba(245,215,122,.65);
+      box-shadow: 0 5px 24px rgba(0,0,0,.25);
+    }
+    .christmas-greeting span { color: #ffe49a; }
+    nav, main, footer, .background-glow { position: relative; z-index: 1; }
+    .navbar, nav {
+      border-color: rgba(245,215,122,.25) !important;
+      background-color: rgba(3,17,11,.78) !important;
+    }
+    .brand-name, .brand-subtitle, .gold-text, .hero h1 span,
+    .section-heading h2 span, .footer-brand { color: #f5d77a; }
+    .gold-text {
+      background: linear-gradient(135deg, #fff0bd, #e7bd53, #fff0bd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-logo, .hero-logo {
+      border-color: #d62839 !important;
+      box-shadow: 0 0 0 3px rgba(22,131,74,.35), 0 0 28px rgba(214,40,57,.24) !important;
+    }
+    .card, .feature-card, .steps-box {
+      border-color: rgba(22,131,74,.55) !important;
+      background-color: rgba(5,24,15,.91) !important;
+    }
+    .btn-gold, .button-primary {
+      background: linear-gradient(135deg, #16834a, #0d6337) !important;
+      color: #fff !important;
+      border: 1px solid rgba(245,215,122,.7) !important;
+    }
+    .button-outline, .nav-contact {
+      border-color: #d62839 !important;
+      color: #ffe6a0 !important;
+    }
+    .status-badge { border-color: rgba(245,215,122,.45) !important; }
+    footer { border-top-color: rgba(245,215,122,.3) !important; }
+    @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none; }
+    }
+
   </style>
 </head>
 
 <body>
+  <div class="christmas-greeting">🎄 <span>MERRY CHRISTMAS!</span> Wishing you joy, peace &amp; success — from TEDDY TECH 🎅✨</div>
   <div class="background-glow glow-one"></div>
   <div class="background-glow glow-two"></div>
 
