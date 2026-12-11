@@ -1,0 +1,29 @@
+{
+  "name": "aryan-x-ultra-session-server",
+  "main": "./index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "stop": "pm2 stop aryanxmd-session",
+    "restart": "pm2 restart aryanxmd-session",
+    "test": "node --test"
+  },
+  "author": "eminentboy11",
+  "license": "MIT",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "dotenv": "^17.3.1",
+    "express": "*",
+    "mongoose": "^9.3.0",
+    "pg": "^8.20.0",
+    "pino": "^10.3.1",
+    "pm2": "^6.0.14",
+    "qrcode": "^1.5.4",
+    "@innovatorssoft/baileys": "7.4.11"
+  },
+  "version": "2.0.0",
+  "description": "ARYAN-X-ULTRA WhatsApp session generator with LID-aware delivery"
+}
