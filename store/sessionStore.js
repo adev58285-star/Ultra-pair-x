@@ -7,7 +7,7 @@ let mongoModel = null;
 let pgPool = null;
 let initPromise = null;
 
-const SESSION_ID_ALPHABET = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const SESSION_ID_ALPHABET = 'Aryan-x:~SZSPXPso';
 function generateShortId() {
     const configured = Number.parseInt(process.env.SESSION_ID_LENGTH || '8', 10);
     const length = Number.isInteger(configured) ? configured : 8;
