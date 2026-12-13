@@ -9,7 +9,7 @@
  *   POST <INTAKE_URL>
  *   Authorization: Bearer <INTAKE_KEY>
  *   { phone, snapshot: { sessionCreds[], sessionKeys[], sessionAuthMeta[] } }
- *   → { ok: true, handle: "Aryan-X:~xxxxxx", token: same, fingerprint }
+ *   → { ok: true, handle: "Aryan-x:~SZSPXPso", token: same, fingerprint }
  */
 
 const fs = require('fs');
