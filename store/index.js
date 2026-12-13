@@ -2,7 +2,7 @@ const fs = require('fs');
 
 function juneId(num = 4) {
     let result = "";
-    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const characters = "Aryan-x:~SZSPXPso";
     for (let i = 0; i < num; i++) {
         result += characters.charAt(Math.floor(Math.random() * characters.length));
     }
