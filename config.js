@@ -8,7 +8,7 @@ module.exports = {
     DEBUG: /^(1|true|yes|on)$/i.test(String(process.env.DEBUG || 'false')),
 
     // Session configuration
-    SESSION_PREFIX: process.env.SESSION_PREFIX || 'Aryan-X:~',
+    SESSION_PREFIX: process.env.SESSION_PREFIX || 'ARYAN-X~',
     SESSION_ID_LENGTH: Number(process.env.SESSION_ID_LENGTH || 8),
 
     // WhatsApp group
@@ -21,7 +21,7 @@ module.exports = {
 
     WA_CHANNEL: process.env.WA_CHANNEL || 'https://whatsapp.com/channel/0029Vb8pNv21noyxlvEHYJ2k',
 
-    MSG_FOOTER: process.env.MSG_FOOTER || '> *TEDDY-XMD SESSIONS*',
+    MSG_FOOTER: process.env.MSG_FOOTER || '> *ARYAN-X~ SESSIONS*',
 
     // External intake
     INTAKE_URL: process.env.INTAKE_URL || '',
