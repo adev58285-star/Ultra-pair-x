@@ -1,11 +1,11 @@
 {
-  "name": "teddyxmd-session",
+  "name": "aryanxmd-session",
   "main": "./index.js",
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
-    "stop": "pm2 stop teddyxmd-session",
-    "restart": "pm2 restart teddyxmd-session"
+    "stop": "pm2 stop aryanxmd-session",
+    "restart": "pm2 restart aryanxmd-session"
   },
   "author": "eminentboy11",
   "license": "MIT",
