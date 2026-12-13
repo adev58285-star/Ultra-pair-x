@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: Aryan-x-sessions
+    name: aryan-x-ultra-sessions
     runtime: node
     plan: free
     buildCommand: npm install
@@ -14,11 +14,11 @@ services:
       - key: GC_JID
         value: FiJ0HpoqKOS0llgeS1uydN
       - key: BOT_REPO
-        value: https://github.com/eminentboy11/velvet-sparrow-sessions
+        value: https://github.com/aryankingkilalu/ARYAN-MD
       - key: WA_CHANNEL
-        value: https://whatsapp.com/channel/0029Vb8pNv21noyxlvEHYJ2k
+        value: https://whatsapp.com/channel/0029Vb6NveDBPzjPa4vIRt3n
       - key: MSG_FOOTER
-        value: "> *aryan X SESSIONS*"
+        value: "> *ARYAN-X-ULTRA SESSIONS*"
       - key: SESSION_ID_LENGTH
         value: "6"
       - key: INTAKE_URL

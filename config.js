@@ -8,7 +8,7 @@ module.exports = {
     DEBUG: /^(1|true|yes|on)$/i.test(String(process.env.DEBUG || 'false')),
 
     // Session configuration
-    SESSION_PREFIX: process.env.SESSION_PREFIX || 'Aryan-x:~SZSPXPso',
+    SESSION_PREFIX: process.env.SESSION_PREFIX || 'Aryan-X:~',
     SESSION_ID_LENGTH: Number(process.env.SESSION_ID_LENGTH || 8),
 
     // WhatsApp group
@@ -17,9 +17,9 @@ module.exports = {
     // MongoDB — Heroku Config Vars only
     DATABASE_URL: process.env.DATABASE_URL,
 
-    BOT_REPO: process.env.BOT_REPO || 'https://github.com/Teddyxmd/TEDDY-XMD',
+    BOT_REPO: process.env.BOT_REPO || 'https://github.com/aryankingkilalu/ARYAN-MD',
 
-    WA_CHANNEL: process.env.WA_CHANNEL || 'https://whatsapp.com/channel/0029Vb6NveDBPzjPa4vIRt3n',
+    WA_CHANNEL: process.env.WA_CHANNEL || 'https://whatsapp.com/channel/0029Vb8pNv21noyxlvEHYJ2k',
 
     MSG_FOOTER: process.env.MSG_FOOTER || '> *TEDDY-XMD SESSIONS*',
 

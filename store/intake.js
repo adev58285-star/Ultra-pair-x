@@ -2,14 +2,14 @@
 
 /**
  * External intake client — pushes a freshly-linked WhatsApp auth snapshot to
- * the main June session server (dbapi) so the returned Aryan-X:~ handle works
+ * the main June session server (dbapi) so the returned JUNE-X~ handle works
  * across the whole fleet (any bot, any lane), not just this site.
  *
  * Protocol (must match dbapi POST /v1/intake/session):
  *   POST <INTAKE_URL>
  *   Authorization: Bearer <INTAKE_KEY>
  *   { phone, snapshot: { sessionCreds[], sessionKeys[], sessionAuthMeta[] } }
- *   → { ok: true, handle: "Aryan-x:~SZSPXPso", token: same, fingerprint }
+ *   → { ok: true, handle: "JUNE-X~xxxxxx", token: same, fingerprint }
  */
 
 const fs = require('fs');
@@ -75,7 +75,7 @@ function harvestSnapshot(sessionDir) {
         sessionKeys,
         sessionAuthMeta: [
             { key: 'status', value: 'verified' },
-            { key: 'source', value: 'aryanxmd-session-server' },
+            { key: 'source', value: 'teddyxmd-session-server' },
         ],
     };
 }
