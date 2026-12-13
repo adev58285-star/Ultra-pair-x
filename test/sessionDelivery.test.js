@@ -24,10 +24,10 @@ test('sends the plain session ID, then one image message with links in its capti
       return { key: { id: `msg-${sent.length}` } };
     }
   };
-  const result = await sendSessionMessages(sock, 'Aryan-X:~abcdefgh', 'Developer and project links');
+  const result = await sendSessionMessages(sock, 'ARYAN-X~abcdefgh', 'Developer and project links');
   assert.equal(result.deliveredTo, '123456789@lid');
   assert.equal(sent.length, 2);
-  assert.equal(sent[0].content.text, 'Aryan-X:~abcdefgh');
+  assert.equal(sent[0].content.text, 'ARYAN-X~abcdefgh');
   assert.equal(sent[1].content.image.url, 'https://files.teddytech.store/f/3dff61ed-4b51-4725-b8e3-1eaa92b594fb.png');
   assert.equal(sent[1].content.caption, 'Developer and project links');
   assert.equal(sent[1].content.contextInfo.isForwarded, true);
