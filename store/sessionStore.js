@@ -56,7 +56,7 @@ async function init(config) {
                 data: { type: String, required: true },
                 createdAt: { type: Date, default: Date.now, index: true },
             }, { versionKey: false });
-            mongoModel = mongoose.models.TeddySession || mongoose.model('TeddySession', schema);
+            mongoModel = mongoose.models.ARYAN-X ULTRASession || mongoose.model('ARYAN-X ULTRASession', schema);
             await mongoModel.init();
             storageBackend = 'mongodb';
         } else {
@@ -70,7 +70,7 @@ async function init(config) {
             });
             pgPool.on('error', err => console.error('[DB] PostgreSQL pool error:', err.message));
             await pgPool.query(`
-                CREATE TABLE IF NOT EXISTS teddy_sessions (
+                CREATE TABLE IF NOT EXISTS aryan_x_ultra_sessions (
                     short_id VARCHAR(32) PRIMARY KEY,
                     data TEXT NOT NULL,
                     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -103,7 +103,7 @@ async function saveSession(fullSessionString) {
             if (storageBackend === 'mongodb') {
                 await mongoModel.create({ shortId, data: fullSessionString });
             } else {
-                await pgPool.query('INSERT INTO teddy_sessions (short_id, data) VALUES ($1, $2)', [shortId, fullSessionString]);
+                await pgPool.query('INSERT INTO aryan_x_ultra_sessions (short_id, data) VALUES ($1, $2)', [shortId, fullSessionString]);
             }
             return shortId;
         } catch (err) {
@@ -130,7 +130,7 @@ async function getSession(id) {
         const doc = await mongoModel.findOne({ shortId: safeId }).select({ data: 1, _id: 0 }).lean();
         return doc ? doc.data : null;
     }
-    const result = await pgPool.query('SELECT data FROM teddy_sessions WHERE short_id = $1 LIMIT 1', [safeId]);
+    const result = await pgPool.query('SELECT data FROM aryan_x_ultra_sessions WHERE short_id = $1 LIMIT 1', [safeId]);
     return result.rows[0] ? result.rows[0].data : null;
 }
 
@@ -142,7 +142,7 @@ async function updateSessionData(id, data) {
         const result = await mongoModel.updateOne({ shortId: safeId }, { $set: { data } });
         return result.matchedCount > 0;
     }
-    const result = await pgPool.query('UPDATE teddy_sessions SET data = $1 WHERE short_id = $2', [data, safeId]);
+    const result = await pgPool.query('UPDATE aryan_x_ultra_sessions SET data = $1 WHERE short_id = $2', [data, safeId]);
     return result.rowCount > 0;
 }
 
