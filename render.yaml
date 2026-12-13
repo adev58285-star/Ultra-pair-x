@@ -10,7 +10,7 @@ services:
       - key: DATABASE_URL
         sync: false      # set in Render dashboard (Postgres or Mongo URI)
       - key: SESSION_PREFIX
-        value: Aryan-x:~
+        value: Aryan-X:~
       - key: GC_JID
         value: FiJ0HpoqKOS0llgeS1uydN
       - key: BOT_REPO

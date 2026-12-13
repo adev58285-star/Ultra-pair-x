@@ -1,5 +1,5 @@
 const { 
-    aryanId,
+    teddyId,
     removeFile
 } = require('../store');
 const { SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER, INTAKE_URL, INTAKE_KEY, DEBUG } = require('../config');
@@ -24,7 +24,7 @@ const {
 const sessionDir = path.join(__dirname, "session");
 
 router.get('/session', async (req, res) => {
-    const id = aryanId();
+    const id = teddyId();
     let responseSent = false;
     let sessionCleanedUp = false;
     let processingSession = false;
@@ -169,7 +169,7 @@ router.get('/session', async (req, res) => {
                             </head>
                             <body>
                                 <div class="container">
-                                    <h1>ARYAN-XMD QR CODE</h1>
+                                    <h1>ARYAN-X QR CODE</h1>
                                     <div class="qr-container">
                                         <div class="qr-code pulse">
                                             <img src="${qrImage}" alt="QR Code"/>
@@ -253,12 +253,12 @@ router.get('/session', async (req, res) => {
                                 shortSession = await intakeSession({ phone: qrPhone, snapshot, intakeUrl: INTAKE_URL, intakeKey: INTAKE_KEY });
                                 console.log(`[Aryan:qr] session registered via intake → ${shortSession}`);
                             } catch (intakeErr) {
-                                console.error('[aryan:qr] intake failed, falling back to local store:', intakeErr.message);
+                                console.error('[teddy:qr] intake failed, falling back to local store:', intakeErr.message);
                             }
                         }
                         if (!shortSession) {
                             if (!isConfigured()) {
-                                console.error('[aryan:qr] No DATABASE_URL configured - short sessions unavailable');
+                                console.error('[teddy:qr] No DATABASE_URL configured - short sessions unavailable');
                                 console.error(`[qr:${id}] Cannot issue a short session: configure DATABASE_URL or INTAKE_URL/INTAKE_KEY.`);
                                 return;
                             }
@@ -268,7 +268,7 @@ router.get('/session', async (req, res) => {
     
                         // Send the session ID as message one and project links as message two.
                         const rawSelfJid = String(bot.user?.id || '');
-                        const infoMessage = `*ARYAN-X-ULTRA | LINKS*\n\nDeveloper: https://wa.me/255637518095\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
+                        const infoMessage = `*ARYAN-X-ULTRA | LINKS*\n\nDeveloper: https://wa.me/254799963583\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
                         try {
                             await sendSessionMessages(bot, shortSession, infoMessage);
                         } catch (deliveryError) {
