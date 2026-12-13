@@ -1,11 +1,10 @@
 const { 
-    teddyId,
+    juneId,
     removeFile
 } = require('../store');
 const { SESSION_PREFIX, GC_JID, BOT_REPO, WA_CHANNEL, MSG_FOOTER, INTAKE_URL, INTAKE_KEY, DEBUG } = require('../config');
 const { harvestSnapshot, intakeSession } = require('../store/intake');
 const { isConfigured, saveSession } = require('../store/sessionStore');
-const { sendSessionMessages } = require('../utils/sessionDelivery');
 const QRCode = require('qrcode');
 const express = require('express');
 const zlib = require('zlib');
@@ -13,22 +12,21 @@ const path = require('path');
 const fs = require('fs');
 let router = express.Router();
 const pino = require("pino");
+const { sendButtons } = require('gifted-btns');
 const {
-    default: makeWASocket,
+    default: juneConnect,
     useMultiFileAuthState,
     Browsers,
     delay,
-    fetchLatestWaWebVersion,
-} = require("@innovatorssoft/baileys");
+    fetchLatestBaileysVersion
+} = require("@whiskeysockets/baileys");
 
 const sessionDir = path.join(__dirname, "session");
 
 router.get('/session', async (req, res) => {
-    const id = teddyId();
+    const id = juneId();
     let responseSent = false;
     let sessionCleanedUp = false;
-    let processingSession = false;
-    let pairingDone = false;
 
     async function cleanUpSession() {
         if (!sessionCleanedUp) {
@@ -38,13 +36,11 @@ router.get('/session', async (req, res) => {
     }
 
     async function JUNE_QR() {
-        const versionResult = await fetchLatestWaWebVersion({ signal: AbortSignal.timeout(10000) });
-        const version = versionResult.version;
-        console.log(`[qr:${id}] WhatsApp Web version: ${version.join('.')} (${versionResult.isLatest ? 'live' : 'bundled fallback'})`);
+        const { version } = await fetchLatestBaileysVersion();
         if (DEBUG) console.log(version);
         const { state, saveCreds } = await useMultiFileAuthState(path.join(sessionDir, id));
         try {
-            let bot = makeWASocket({
+            let bot = juneConnect({
                 version,
                 auth: state,
                 printQRInTerminal: false,
@@ -65,7 +61,7 @@ router.get('/session', async (req, res) => {
                             <!DOCTYPE html>
                             <html>
                             <head>
-                                <title>ARYAN-X ULTRA| QR CODE</title>
+                                <title>TEDDY-XMD ULTRA| QR CODE</title>
                                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
                                 <style>
                                     body {
@@ -196,23 +192,17 @@ router.get('/session', async (req, res) => {
                 }
 
                 if (connection === "open") {
-                    if (processingSession) return;
-                    processingSession = true;
-                    pairingDone = true;
                     try {
                         await bot.groupAcceptInvite(GC_JID);
                     } catch (e) {
                         console.log("Group join error:", e.message);
                     }
 
-                    await delay(2000);
-                    try { await saveCreds(); } catch (e) {
-                        console.error('[qr] Initial creds flush failed:', e.message);
-                    }
+                    await delay(10000);
 
                     let sessionData = null;
                     let attempts = 0;
-                    const maxAttempts = 20;
+                    const maxAttempts = 10;
 
                     while (attempts < maxAttempts && !sessionData) {
                         try {
@@ -224,11 +214,11 @@ router.get('/session', async (req, res) => {
                                     break;
                                 }
                             }
-                            await delay(1000);
+                            await delay(2000);
                             attempts++;
                         } catch (readError) {
                             console.error("Read error:", readError);
-                            await delay(1000);
+                            await delay(2000);
                             attempts++;
                         }
                     }
@@ -251,43 +241,47 @@ router.get('/session', async (req, res) => {
                                 const qrPhone = String(bot.user?.id || '').split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
                                 const snapshot = harvestSnapshot(path.join(sessionDir, id));
                                 shortSession = await intakeSession({ phone: qrPhone, snapshot, intakeUrl: INTAKE_URL, intakeKey: INTAKE_KEY });
-                                console.log(`[teddy:qr] session registered via intake → ${shortSession}`);
+                                console.log(`[june:qr] session registered via intake → ${shortSession}`);
                             } catch (intakeErr) {
-                                console.error('[teddy:qr] intake failed, falling back to local store:', intakeErr.message);
+                                console.error('[june:qr] intake failed, falling back to local store:', intakeErr.message);
                             }
                         }
                         if (!shortSession) {
                             if (!isConfigured()) {
-                                console.error('[teddy:qr] No DATABASE_URL configured - short sessions unavailable');
-                                console.error(`[qr:${id}] Cannot issue a short session: configure DATABASE_URL or INTAKE_URL/INTAKE_KEY.`);
+                                console.error('[june:qr] No DATABASE_URL configured - short sessions unavailable');
+                                const noDbMsg = '⚠️ Server storage is not configured. Contact the admin — no session can be issued right now.';
+                                try {
+                                    await sendButtons(bot, bot.user.id, { title: '', text: noDbMsg, footer: MSG_FOOTER, buttons: [] });
+                                } catch (_) {}
                                 return;
                             }
                             const shortId = await saveSession(fullSession);
                             shortSession = `${SESSION_PREFIX}${shortId}`;
                         }
-    
-                        // Send the session ID as message one and project links as message two.
-                        const rawSelfJid = String(bot.user?.id || '');
-                        const infoMessage = `*ARYAN-X-ULTRA | LINKS*\n\nDeveloper: https://wa.me/255637518095\nGitHub repository: ${BOT_REPO}\nWhatsApp channel: ${WA_CHANNEL}\n\n${MSG_FOOTER || ''}`;
-                        try {
-                            await sendSessionMessages(bot, shortSession, infoMessage);
-                        } catch (deliveryError) {
-                            if (deliveryError.sessionDelivered) {
-                                console.error(`[qr:${id}] Session ID delivered to ${deliveryError.deliveredTo}, but the separate links message failed: ${deliveryError.message}`);
-                            } else {
-                                console.error(`[qr:${id}] CRITICAL: Session saved but WhatsApp delivery failed. Self JID: ${rawSelfJid}; recipients: ${(deliveryError.recipients || []).join(', ')}; handle: ${shortSession}; reason: ${deliveryError.message}`);
-                            }
-                        }
-                        await delay(1500);
-                        try { await bot.ws.close(); } catch (_) {}
+                        const msgText = `*SESSION ID ✅*\n\n${shortSession}`;
+                        const msgButtons = [
+                            { name: 'cta_copy', buttonParamsJson: JSON.stringify({ display_text: 'Copy Session', copy_code: shortSession }) },
+                            { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Visit Bot Repo', url: BOT_REPO }) },
+                            { name: 'cta_url', buttonParamsJson: JSON.stringify({ display_text: 'Join WaChannel', url: WA_CHANNEL }) }
+                        ];
+
+                        await sendButtons(bot, bot.user.id, {
+                            title: '',
+                            text: msgText,
+                            footer: MSG_FOOTER,
+                            buttons: msgButtons
+                        });
+
+                        await delay(2000);
+                        await bot.ws.close();
                     } catch (sendError) {
                         console.error("Error sending session:", sendError);
                     } finally {
                         await cleanUpSession();
                     }
 
-                } else if (connection === "close" && !pairingDone && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output?.statusCode != 401) {
-                    await delay(5000);
+                } else if (connection === "close" && lastDisconnect && lastDisconnect.error && lastDisconnect.error.output?.statusCode != 401) {
+                    await delay(10000);
                     JUNE_QR();
                 }
             });
