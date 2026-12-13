@@ -1,28 +1,27 @@
 {
-  "name": "ARYAN-X Session Server",
-  "description": "ARYAN-X WhatsApp session generator and session storage API",
-  "logo": "https://files.teddytech.store/f/3dff61ed-4b51-4725-b8e3-1eaa92b594fb.png",
-  "repository": "https://github.com/aryankingkilalu/ARYAN-MD",
-  "keywords": [
-    "teddy-xmd",
-    "whatsapp",
-    "session"
-  ],
-  "success_url": "/",
-  "buildpacks": [
-    {
-      "url": "https://github.com/heroku/heroku-buildpack-nodejs#latest"
-    }
-  ],
-  "env": {
-    "PORT": {
-      "description": "Port for web app.4000,5000,3000... any!",
-      "value": "50900",
-      "required": false
-    },
-    "DATABASE_URL": {
-      "description": "MongoDB Atlas or PostgreSQL connection URL used to persist sessions",
-      "required": true
-    }
+  "name": "teddyxmd-session",
+  "main": "./index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "stop": "pm2 stop teddyxmd-session",
+    "restart": "pm2 restart teddyxmd-session"
+  },
+  "author": "eminentboy11",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:baileys@6.7.21",
+    "body-parser": "^2.2.2",
+    "dotenv": "^17.3.1",
+    "express": "*",
+    "gifted-btns": "^1.0.2",
+    "mongoose": "^9.3.0",
+    "pg": "^8.20.0",
+    "pino": "^10.3.1",
+    "pm2": "^6.0.14",
+    "qrcode": "^1.5.4"
   }
 }
