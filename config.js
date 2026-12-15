@@ -8,8 +8,8 @@ module.exports = {
     DEBUG: /^(1|true|yes|on)$/i.test(String(process.env.DEBUG || 'false')),
 
     // Session configuration
-    SESSION_PREFIX: process.env.SESSION_PREFIX || 'ARYAN-X~',
-    SESSION_ID_LENGTH: Number(process.env.SESSION_ID_LENGTH || 8),
+    SESSION_PREFIX: process.env.SESSION_PREFIX || 'ARYAN-X:~',
+    SESSION_ID_LENGTH: Number(process.env.SESSION_ID_LENGTH || 6),
 
     // WhatsApp group
     GC_JID: process.env.GC_JID || 'FncVjQcrmRbL6gzONkzbBa',
@@ -19,7 +19,7 @@ module.exports = {
 
     BOT_REPO: process.env.BOT_REPO || 'https://github.com/aryankingkilalu/ARYAN-MD',
 
-    WA_CHANNEL: process.env.WA_CHANNEL || 'https://whatsapp.com/channel/0029Vb8pNv21noyxlvEHYJ2k',
+    WA_CHANNEL: process.env.WA_CHANNEL || 'https://github.com/aryankingkilalu/ARYAN-MD',
 
     MSG_FOOTER: process.env.MSG_FOOTER || '> *ARYAN-X~ SESSIONS*',
 
