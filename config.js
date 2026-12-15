@@ -8,8 +8,8 @@ module.exports = {
     DEBUG: /^(1|true|yes|on)$/i.test(String(process.env.DEBUG || 'false')),
 
     // Session configuration
-    SESSION_PREFIX: process.env.SESSION_PREFIX || 'ARYAN-X:~',
-    SESSION_ID_LENGTH: Number(process.env.SESSION_ID_LENGTH || 6),
+    SESSION_PREFIX: process.env.SESSION_PREFIX || 'ARYAN-X~',
+    SESSION_ID_LENGTH: Number(process.env.SESSION_ID_LENGTH || 8),
 
     // WhatsApp group
     GC_JID: process.env.GC_JID || 'FncVjQcrmRbL6gzONkzbBa',

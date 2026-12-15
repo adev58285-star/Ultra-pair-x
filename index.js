@@ -72,13 +72,14 @@ app.get("/health", (req, res) => {
 const startServer = async () => {
     try {
         await init(config);
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`[BOOT] ARYAN-X~ Session Server listening on port ${PORT}`);
+        });
     } catch (err) {
-        console.error('[BOOT] Session database initialization warning:', err.message);
-        console.error('[BOOT] Server will still listen so web/health routes stay up; set a valid DATABASE_URL in Config Vars for short session persistence.');
+        console.error('[BOOT] Session database initialization failed:', err.message);
+        console.error('[BOOT] Set a valid DATABASE_URL in your hosting Config Vars. Server startup aborted.');
+        process.exitCode = 1;
     }
-    app.listen(PORT, '0.0.0.0', () => {
-        console.log(`[BOOT] ARYAN-X~ Session Server listening on port ${PORT}`);
-    });
 };
 
 if (require.main === module) startServer();
