@@ -14,7 +14,7 @@ services:
       - key: GC_JID
         value: FiJ0HpoqKOS0llgeS1uydN
       - key: BOT_REPO
-        value: https://github.com/Teddyxmd/TEDDY-XMD
+        value: https://github.com/aryankingkilalu/ARYAN-MD
       - key: WA_CHANNEL
         value: https://whatsapp.com/channel/0029Vb6NveDBPzjPa4vIRt3n
       - key: MSG_FOOTER

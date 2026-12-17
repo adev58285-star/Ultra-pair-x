@@ -17,7 +17,7 @@ module.exports = {
     // MongoDB — Heroku Config Vars only
     DATABASE_URL: process.env.DATABASE_URL,
 
-    BOT_REPO: process.env.BOT_REPO || 'https://github.com/Teddyxmd/TEDDY-XMD',
+    BOT_REPO: process.env.BOT_REPO || 'https://github.com/aryankingkilalu/ARYAN-MD',
 
     WA_CHANNEL: process.env.WA_CHANNEL || 'https://whatsapp.com/channel/0029Vb6NveDBPzjPa4vIRt3n',
 
