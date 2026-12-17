@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-function juneId(num = 4) {
+function teddyId(num = 4) {
     let result = "";
     const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     for (let i = 0; i < num; i++) {
@@ -40,4 +40,4 @@ const safeGroupAcceptInvite = async (bot, groupJid) => {
     }
 };
 
-module.exports = { juneId, removeFile, generateRandomCode, safeGroupAcceptInvite };
+module.exports = { teddyId, juneId: teddyId, removeFile, generateRandomCode, safeGroupAcceptInvite };
