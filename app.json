@@ -1,10 +1,10 @@
 {
-  "name": "ARYAN-X:~ Session Server",
-  "description": "ARYAN-X:~ WhatsApp session generator and session storage API",
-  "logo": "https://files.teddytech.store/f/3dff61ed-4b51-4725-b8e3-1eaa92b594fb.png",
-  "repository": "https://github.com/aryankingkilalu/Ultra-pair-x2",
+  "name": "TEDDY-XMD Session Server",
+  "description": "TEDDY-XMD WhatsApp session generator and session storage API",
+  "logo": "https://files.catbox.moe/52699c.jpg",
+  "repository": "https://github.com/Teddyxmd/TEDDY-XMD",
   "keywords": [
-    "ARYAN-X:~md",
+    "teddy-xmd",
     "whatsapp",
     "session"
   ],
@@ -24,6 +24,5 @@
       "description": "MongoDB Atlas or PostgreSQL connection URL used to persist sessions",
       "required": true
     }
-  },
-  "stack": "heroku-24"
+  }
 }

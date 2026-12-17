@@ -1,29 +1,27 @@
 {
-  "name": "ARYAN-X:~-ultra-session-server",
+  "name": "teddyxmd-session",
   "main": "./index.js",
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
-    "stop": "pm2 stop aryanxmd-session",
-    "restart": "pm2 restart aryanxmd-session",
-    "test": "node --test"
+    "stop": "pm2 stop teddyxmd-session",
+    "restart": "pm2 restart teddyxmd-session"
   },
   "author": "eminentboy11",
   "license": "MIT",
   "engines": {
-    "node": "22.x"
+    "node": ">=18"
   },
   "dependencies": {
+    "@whiskeysockets/baileys": "npm:baileys@6.7.21",
     "body-parser": "^2.2.2",
     "dotenv": "^17.3.1",
     "express": "*",
+    "gifted-btns": "^1.0.2",
     "mongoose": "^9.3.0",
     "pg": "^8.20.0",
     "pino": "^10.3.1",
     "pm2": "^6.0.14",
-    "qrcode": "^1.5.4",
-    "@innovatorssoft/baileys": "7.4.11"
-  },
-  "version": "2.0.0",
-  "description": "ARYAN-X:~-ULTRA WhatsApp session generator with LID-aware delivery"
+    "qrcode": "^1.5.4"
+  }
 }
