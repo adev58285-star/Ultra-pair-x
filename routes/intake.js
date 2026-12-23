@@ -3,13 +3,13 @@
 /**
  * Intake receiver — lets trusted external pairing sites (e.g. the Render
  * pair site) register freshly-linked sessions straight into this server's
- * vault, so every site in the fleet mints canonical JUNE-X~ handles from
+ * vault, so every site in the fleet mints canonical ARYAN-X~ handles from
  * the same database.
  *
  *   POST /intake/session
  *   Authorization: Bearer <INTAKE_KEY>   (env; receiver disabled if unset)
  *   { phone, label?, snapshot: { sessionCreds: [{ key: 'creds', value }], ... } }
- *   → { ok: true, handle: "JUNE-X~xxxxxx", token: "JUNE-X~xxxxxx" }
+ *   → { ok: true, handle: "ARYAN-X~xxxxxx", token: "ARYAN-X~xxxxxx" }
  *
  * One-shot vending: only the creds row is stored — gzip+b64 behind the
  * prefix, byte-identical to native pairing. Signal key rows sent by the
